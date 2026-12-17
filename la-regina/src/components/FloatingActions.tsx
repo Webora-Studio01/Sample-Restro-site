@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar,
   Sparkles,
-  MessageCircle,
   ArrowUp,
   BookOpen,
   Wine,
@@ -14,11 +13,6 @@ import {
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
-
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`
-    : "/reservations";
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 300);
@@ -63,17 +57,6 @@ export default function FloatingActions() {
         <Sparkles className="w-4 h-4 text-[#C59B4B] group-hover:text-[#231712]" />
         <span className="hidden sm:inline">Wedding &amp; Events</span>
       </Link>
-
-      <a
-        href={whatsappHref}
-        target={whatsappNumber ? "_blank" : undefined}
-        rel={whatsappNumber ? "noopener noreferrer" : undefined}
-        aria-label="WhatsApp Contact"
-        className="group flex items-center gap-2.5 px-4 py-2.5 bg-[#3F4D36] hover:bg-[#C59B4B] text-[#FAF6F0] hover:text-[#231712] rounded-full shadow-xl border border-[#C59B4B]/40 transition-all duration-300 text-xs uppercase tracking-wider font-semibold"
-      >
-        <MessageCircle className="w-4 h-4" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
 
       <AnimatePresence>
         {showTop && (
